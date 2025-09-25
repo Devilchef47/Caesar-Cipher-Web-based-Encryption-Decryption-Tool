@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caesar Cipher</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,700&family=Outfit:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body data-bg="wallhaven-218x7m_1920x1200.jpg">
+  <header class="site-header">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+      <!-- Brand (white + italic inline) -->
+      <h1 id="brand-title" class="brand" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Caesar Cipher</h1>
+      <div class="badge-pill">Frosted UI · Demo</div>
+    </div>
+    <!-- Horizontal navigation -->
+    <nav class="nav-strip">
+      <div class="container-fluid nav-row">
+        <a class="nav-item active" href="#">Home</a>
+        <a class="nav-item" href="#">How it works</a>
+        <a class="nav-item" href="#">Help</a>
+        <a class="nav-item" href="#">Shortcuts</a>
+        <a class="nav-item" href="#">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container-fluid main-wrap">
+    <div class="row g-4 justify-content-center align-items-stretch has-divider">
+      <!-- Encrypt -->
+      <section class="col-lg-5 d-flex">
+        <article class="panel frosted lift-on-hover flex-grow-1">
+          <header class="panel-head">
+            <!-- Heading (white + italic inline) -->
+            <h2 id="encrypt-title" class="title" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Encrypt Text</h2>
+            <!-- Caesar · Shift chip (white + italic inline) -->
+            <div id="chip-left" class="chip blue" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Caesar · Shift</div>
+          </header>
+          <div class="panel-body">
+            <div class="field-wrap">
+              <textarea id="plain-text" class="form-frost" rows="4" placeholder="Enter text to encrypt"></textarea>
+            </div>
+            <div class="field-grid">
+              <input id="shift-key-encrypt" type="number" min="1" max="25" class="form-frost" placeholder="Shift Key (1-25)">
+              <button id="encrypt-btn" class="btn-cta blue">Encrypt</button>
+            </div>
+            <!-- Label (white + italic inline) -->
+            <label id="label-encrypted" class="label" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Encrypted Text</label>
+            <div class="field-wrap">
+              <textarea id="encrypted-text" class="form-frost readonly" rows="3" readonly></textarea>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Decrypt -->
+      <section class="col-lg-5 d-flex">
+        <article class="panel frosted lift-on-hover flex-grow-1">
+          <header class="panel-head">
+            <!-- Heading (white + italic inline) -->
+            <h2 id="decrypt-title" class="title" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Decrypt Text</h2>
+            <!-- Caesar · Shift chip (white + italic inline) -->
+            <div id="chip-right" class="chip green" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Caesar · Shift</div>
+          </header>
+          <div class="panel-body">
+            <div class="field-wrap">
+              <textarea id="cipher-text" class="form-frost" rows="4" placeholder="Paste encrypted text here"></textarea>
+            </div>
+            <div class="field-grid">
+              <input id="shift-key-decrypt" type="number" min="1" max="25" class="form-frost" placeholder="Shift Key (1-25)">
+              <button id="decrypt-btn" class="btn-cta green">Decrypt</button>
+            </div>
+            <!-- Label (white + italic inline) -->
+            <label id="label-decrypted" class="label" style="color:#fff;-webkit-text-fill-color:#fff;font-style:italic;">Decrypted Text</label>
+            <div class="field-wrap">
+              <textarea id="decrypted-text" class="form-frost readonly" rows="3" readonly></textarea>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js?v=14"></script>
+  <script>
+    (function(){
+      const bg = document.body.getAttribute('data-bg') || 'wallhaven-218x7m_1920x1200.jpg';
+      const i = new Image();
+      i.onload = () => document.body.style.background = `url('${bg}') center center/cover no-repeat fixed`;
+      i.src = bg + '?v=14';
+    })();
+  </script>
+</body>
+</html>
